@@ -156,7 +156,7 @@ def _resample_multichannel(
     if orig_len <= 0 or num_target <= 0:
         shape = list(xs.shape)
         shape[axis] = max(0, num_target)
-        return np.empty(shape, dtype=xs.dtype)
+        return np.zeros(shape, dtype=xs.dtype)
 
     # Handle internal NaNs using fast 1D NumPy interpolation (bypassing pandas)
     if np.isnan(xs).any():
